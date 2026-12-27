@@ -1,0 +1,185 @@
+{
+  "schema_version": "0.1",
+  "rubric": "Generic research project — synthetic demonstration",
+  "rubric_version": "1.0",
+  "stage": "draft_requires_instructor_approval",
+  "model_advice": false,
+  "counts": {
+    "confirmed": 9,
+    "human_review": 2
+  },
+  "max_points": 100,
+  "suggested_points_subtotal": 55,
+  "suggested_max": 55,
+  "findings": [
+    {
+      "id": "scope",
+      "criterion": "Approved project title",
+      "status": "confirmed",
+      "evidence": [
+        "submission.json:title",
+        "instructor rubric:scope"
+      ],
+      "detail": "Values agree.",
+      "next_step": "Review underlying evidence.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "paper",
+      "criterion": "Paper delivered",
+      "status": "confirmed",
+      "evidence": [
+        "paper.md"
+      ],
+      "detail": "Required file is present (666 bytes). Contents not validated.",
+      "next_step": "Review contents separately.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "methods",
+      "criterion": "Methods heading present",
+      "status": "confirmed",
+      "evidence": [
+        "paper.md:line 6"
+      ],
+      "detail": "Expected heading text found. Layout, quality and order are not verified.",
+      "next_step": "Review template styling and content manually.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "slides",
+      "criterion": "Presentation delivered",
+      "status": "confirmed",
+      "evidence": [
+        "slides.md"
+      ],
+      "detail": "Required file is present (260 bytes). Contents not validated.",
+      "next_step": "Review contents separately.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "code",
+      "criterion": "Source code delivered",
+      "status": "confirmed",
+      "evidence": [
+        "experiment.py"
+      ],
+      "detail": "Required file is present (311 bytes). Contents not validated.",
+      "next_step": "Review contents separately.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "run",
+      "criterion": "Reported run matches manifest",
+      "status": "confirmed",
+      "evidence": [
+        "submission.json:run_id",
+        "claims.json:run_id"
+      ],
+      "detail": "Values agree.",
+      "next_step": "Review underlying evidence.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "tested",
+      "criterion": "Number of test cases",
+      "status": "confirmed",
+      "evidence": [
+        "claims.json:tested",
+        "results.csv:20 data rows"
+      ],
+      "detail": "Reported count: 20; saved evidence count: 20. Counts do not prove the experiment was executed correctly.",
+      "next_step": "Review experimental validity.",
+      "max_points": 10,
+      "suggested_points": 10
+    },
+    {
+      "id": "passed",
+      "criterion": "Count of passing test cases",
+      "status": "confirmed",
+      "evidence": [
+        "claims.json:passed",
+        "results.csv:20 data rows"
+      ],
+      "detail": "Reported count: 18; saved evidence count: 18. Counts do not prove the experiment was executed correctly.",
+      "next_step": "Review experimental validity.",
+      "max_points": 10,
+      "suggested_points": 10
+    },
+    {
+      "id": "refs",
+      "criterion": "Reference export supplied",
+      "status": "confirmed",
+      "evidence": [
+        "references.bib"
+      ],
+      "detail": "Required file is present (196 bytes). Contents not validated.",
+      "next_step": "Review contents separately.",
+      "max_points": 5,
+      "suggested_points": 5
+    },
+    {
+      "id": "method_quality",
+      "criterion": "Scientific validity of the method",
+      "status": "human_review",
+      "evidence": [],
+      "detail": "Scientific judgement is required. No automatic conclusion or grade.",
+      "next_step": "Review the method and conclusions against the rubric.",
+      "max_points": 25,
+      "suggested_points": null
+    },
+    {
+      "id": "interpretation",
+      "criterion": "Interpretation and limitations",
+      "status": "human_review",
+      "evidence": [],
+      "detail": "Scientific judgement is required. No automatic conclusion or grade.",
+      "next_step": "Review the method and conclusions against the rubric.",
+      "max_points": 20,
+      "suggested_points": null
+    }
+  ],
+  "file_fingerprints": [
+    {
+      "file": "claims.json",
+      "bytes": 54,
+      "sha256": "db40b6e9de1c6e0c5800633b30ccfd2ceeb007e716aca1c1eb57270a4d4c8c0d"
+    },
+    {
+      "file": "experiment.py",
+      "bytes": 311,
+      "sha256": "b101a24d3b0aeb06fb0dda46075cc7d165e8cabe7da2d2a9c34dd9d6cea333d6"
+    },
+    {
+      "file": "paper.md",
+      "bytes": 666,
+      "sha256": "34f4abb6207e6b209f93ab25a92ffdf9c567212db57e68f32fc1b7eab9f3e803"
+    },
+    {
+      "file": "references.bib",
+      "bytes": 196,
+      "sha256": "cf4c454c20b30fa9213eb899fc3d1b2f526cd5f35cef2f394a7e9d40254634ee"
+    },
+    {
+      "file": "results.csv",
+      "bytes": 624,
+      "sha256": "e9a01cf789af1ed1e926691d8cf240df3f898929d5a6e2ace4944c20b08e132b"
+    },
+    {
+      "file": "slides.md",
+      "bytes": 260,
+      "sha256": "5fddb2f7b59505929219d05e53ccd9b9c2e84a697a11dea4dd1b29dbd642da93"
+    },
+    {
+      "file": "submission.json",
+      "bytes": 139,
+      "sha256": "f29ecf2342ddd70c288e2a176d4cdce25b1106d8eab3117888b3134432473b86"
+    }
+  ]
+}

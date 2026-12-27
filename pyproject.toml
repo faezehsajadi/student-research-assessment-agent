@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "student-research-assessment-agent"
+version = "0.1.0"
+description = "Local-first, evidence-based research project review with instructor approval"
+requires-python = ">=3.10"
+dependencies = []
+license = {file = "LICENSE"}
+
+[project.optional-dependencies]
+pdf = ["pypdf>=5,<7"]
+
+[project.scripts]
+student-research-assessment = "research_review.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["research_review*"]

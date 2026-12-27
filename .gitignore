@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.env
+.env.*
+# Keep real submissions and reports out of Git.
+private/
+submissions/
+reports/
+output/
+approved_scores.csv
+# Only approved synthetic example reports are intended for publication.
+!examples/reports/
+!examples/reports/**

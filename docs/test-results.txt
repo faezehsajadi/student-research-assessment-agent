@@ -1,0 +1,8 @@
+Build environment: Linux; Python 3.12.16; Node.js 24.24.0.
+Python unit tests: 12 passed.
+Synthetic complete example: confirmed=9, human_review=2.
+Synthetic inconsistent example: confirmed=7, inconsistent=1, missing=1, human_review=2.
+Dashboard JS logic (mock DOM): PASS — filters, manual approval gate, CSV content, approval reset.
+Browser end-to-end smoke test: not run successfully (no functioning Chromium executable in build environment).
+Live local model: not tested; mocked response exact-quote validation passed.
+No real student records used; no student code executed by the review agent.
