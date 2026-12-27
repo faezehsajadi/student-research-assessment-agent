@@ -1,0 +1,2332 @@
+{
+  "cases": 13,
+  "criteria_per_submission": 11,
+  "fixture_comparisons": 143,
+  "first_pass_matches": 143,
+  "mechanical_false_confirmations": 0,
+  "revised_matches": 143,
+  "first": {
+    "rechecked": 143,
+    "reused": 0
+  },
+  "unchanged": {
+    "rechecked": 0,
+    "reused": 143
+  },
+  "partial_revision": {
+    "rechecked": 14,
+    "reused": 129
+  },
+  "rubric_change": {
+    "rechecked": 143,
+    "reused": 0
+  },
+  "first_status_counts": {
+    "confirmed": 102,
+    "human_review": 32,
+    "inconsistent": 5,
+    "missing": 4
+  },
+  "negative_control": {
+    "id": "S13",
+    "description": "Narrative paper says 20/20, structured claims and log agree on 18/20.",
+    "metric_status": "confirmed",
+    "narrative_conflict_detected": false,
+    "limitation": "The current structured count validator does not extract and reconcile claims from manuscript narrative. A confirmed check is scoped only to the configured JSON/CSV pair."
+  },
+  "cases_detail": [
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "passed",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "refs",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "tested",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "passed",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "tested",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "passed",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "code",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "tested",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "passed",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "scope",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "passed",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "methods",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "tested",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "paper",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "methods",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    }
+  ],
+  "revised_detail": [
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S01",
+      "scenario": "Complete synthetic submission",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S02",
+      "scenario": "Inflated passing-count claim",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S03",
+      "scenario": "Reference export missing",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S04",
+      "scenario": "Saved output from a different run",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "tested",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "passed",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S05",
+      "scenario": "Duplicate case ID",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "code",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S06",
+      "scenario": "Source code absent",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "tested",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "passed",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S07",
+      "scenario": "Malformed result row",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "scope",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S08",
+      "scenario": "Wrong project title",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "passed",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S09",
+      "scenario": "Passing-count claim not measured",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "methods",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S10",
+      "scenario": "Required heading not extracted",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "tested",
+      "expected": "inconsistent",
+      "observed": "inconsistent",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S11",
+      "scenario": "Wrong number of test cases",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "paper",
+      "expected": "missing",
+      "observed": "missing",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "methods",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S12",
+      "scenario": "Empty paper",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "scope",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "paper",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "methods",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "slides",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "code",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "run",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "tested",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "passed",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "refs",
+      "expected": "confirmed",
+      "observed": "confirmed",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "method_quality",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    },
+    {
+      "submission": "S13",
+      "scenario": "Negative control: contradictory narrative not represented in JSON",
+      "criterion": "interpretation",
+      "expected": "human_review",
+      "observed": "human_review",
+      "match": true
+    }
+  ],
+  "moodle_live_tested": false,
+  "live_model_tested": false,
+  "sentinel_executed": false
+}

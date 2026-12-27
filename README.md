@@ -101,12 +101,17 @@ Only bounded excerpts from instructor-selected `ai_documents` are sent to that l
 
 Public contributions can start with independent regression tests, document adapters, validators, a rubric editor and accessibility improvements. See [CONTRIBUTING.md](CONTRIBUTING.md), [roadmap](docs/roadmap.md), and [starter issues](docs/starter-issues.md). A separate Research Artifact Checker could eventually provide reusable reproducibility validators; it is not a dependency of this prototype.
 
+## Acceptance testing
+
+The [synthetic cohort acceptance test](docs/acceptance-test-v0.1.md) exercises 13 fictional submissions and 143 explicitly labelled criterion outcomes, incremental review and rubric invalidation. All configured checks matched; the negative control exposed an important limitation: manuscript-prose claims are not yet extracted and compared with JSON/CSV results.
+
 ## Development and tests
 
 ```bash
 python -m unittest discover -s tests -v
 python -m research_review --submission examples/inconsistent --rubric rubrics/generic_research_project.json --output examples/reports/inconsistent
 node tests/dashboard_logic.js  # optional mock-DOM JavaScript test
+python tests/acceptance_cohort.py --output /tmp/assessment-acceptance  # empty output directory
 ```
 
 Tested with Python 3.12.16 on Linux. Nineteen Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
