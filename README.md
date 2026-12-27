@@ -6,6 +6,12 @@ Research assessment should distinguish what a submission claims, what the eviden
 
 ![Horizontal system architecture](docs/architecture.svg)
 
+## Assessment Pipeline — visual walkthrough
+
+[![Four-stage public test workflow](docs/assessment-pipeline.svg)](docs/assessment-pipeline.md)
+
+[Explore inputs, processing, human review and results](docs/assessment-pipeline.md) · [GitHub Projects board](https://github.com/users/faezehsajadi/projects/2/views/1). The illustrated public dataset is fictional; the operational instructor dashboard runs locally.
+
 ## What is implemented in v0.1
 
 | Module | Capability |
