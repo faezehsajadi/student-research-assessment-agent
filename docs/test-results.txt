@@ -1,5 +1,7 @@
 Build environment: Linux; Python 3.12.16; Node.js 24.24.0.
-Python unit tests: 12 passed.
+Python unit tests: 19 passed.
+Batch: 22 checked on first synthetic cohort pass; 0 checked / 22 reused when unchanged.
+Batch tests also cover changed inputs, changed rubric, missing file supplied, roster errors, duplicate IDs and private output location.
 Synthetic complete example: confirmed=9, human_review=2.
 Synthetic inconsistent example: confirmed=7, inconsistent=1, missing=1, human_review=2.
 Dashboard JS logic (mock DOM): PASS — filters, manual approval gate, CSV content, approval reset.

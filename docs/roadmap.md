@@ -8,7 +8,12 @@
 - [x] Offline draft dashboard and human-approved CSV
 - [x] Synthetic fixtures, regression tests, contribution docs
 
-## v0.2 — usability and evidence quality
+## v0.2 — single-channel student submission and incremental review
+- [x] Local cohort manifest, batch review, evidence fingerprints and dependency cache
+- [x] Cohort exception-first index and version-specific reports
+- [ ] Moodle authorized assignment/attempt intake adapter
+- [ ] Private feedback approval and resubmission round trip
+- [ ] Evaluate false confirmations, human agreement and reduction in repeated work
 - [ ] Rubric editor with weighting validation and clear separation of objective/human criteria
 - [ ] Robust Word template style and layout checks
 - [ ] Table/cell-level extraction with coordinate and provenance

@@ -23,6 +23,18 @@ Research assessment should distinguish what a submission claims, what the eviden
 
 See [open issues](https://github.com/faezehsajadi/student-research-assessment-agent/issues) for contribution tasks organized around the [architecture and roadmap](docs/roadmap.md). The planned reproduction runner is separate from the implemented prototype.
 
+## End-to-end open-source workflow
+
+The [optimized private teaching workflow](docs/open-source-workflow.md) uses Moodle for submissions/feedback, optional private Forgejo repositories, LibreOffice and Zotero. It eliminates email attachments and repeated checks by design; the local batch coordinator is implemented, but the live institutional connector remains planned.
+
+Run a synthetic cohort in one command:
+
+```bash
+python -m research_review.batch --manifest examples/cohort.json --rubric rubrics/generic_research_project.json --output reports/cohort
+```
+
+Open `reports/cohort/index.html`. First run: 22 checks evaluated; unchanged second run: 0 evaluated, 22 reused. Changed evidence invalidates dependent checks. Draft findings are cached per submission; approvals and grades are never reused.
+
 ## Quick start
 
 Python 3.10+; the core does not require third-party packages. From the repository root:
@@ -97,6 +109,6 @@ python -m research_review --submission examples/inconsistent --rubric rubrics/ge
 node tests/dashboard_logic.js  # optional mock-DOM JavaScript test
 ```
 
-Tested with Python 3.12.16 on Linux. Twelve Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
+Tested with Python 3.12.16 on Linux. Nineteen Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
 
 Maintainer: Faezeh Sadat Sajadi. Licensed under the [MIT License](LICENSE).
