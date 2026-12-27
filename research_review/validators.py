@@ -61,8 +61,8 @@ def evaluate(root: Path, c: dict) -> Finding:
             spans=extract(root,path)
             target=c["heading"].casefold().strip()
             for span in spans:
-                if re.sub(r"^#{1,6}\s+","",span.text).strip().casefold()==target:
-                    return result("confirmed",[span.location],"Expected heading text found. Layout, quality and order are not verified.","Review template styling and content manually.")
+                if any(re.sub(r"^#{1,6}\s+","",line).strip().casefold()==target for line in span.text.splitlines()):
+                    return result("confirmed",[span.location],"Expected section label found as an exact extracted line. Heading style, layout, quality and order are not verified.","Review template styling and content manually.")
             return result("human_review",[path],"Expected heading was not found in extracted text. Parsing or formatting may differ.","Inspect the original document.")
         if k=="metric":
             other=c["claims_path"]; key=c["claim_key"]; claims=read_json(root,other)

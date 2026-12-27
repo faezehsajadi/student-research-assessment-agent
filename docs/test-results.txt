@@ -8,3 +8,5 @@ Dashboard JS logic (mock DOM): PASS — filters, manual approval gate, CSV conte
 Browser end-to-end smoke test: not run successfully (no functioning Chromium executable in build environment).
 Live local model: not tested; mocked response exact-quote validation passed.
 No real student records used; no student code executed by the review agent.
+
+Generic synthetic PowerPoint regression: exact section label on a multi-line slide is located; substring-only match remains human review. Python suite: 20 passing tests.

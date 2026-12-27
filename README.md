@@ -12,7 +12,7 @@ Research assessment should distinguish what a submission claims, what the eviden
 |---|---|
 | Safe intake | Checks required files and safe relative paths; fingerprints reviewed files with SHA-256 |
 | Read-only extraction | Text/Markdown, DOCX paragraphs, PPTX slide-file text, optional PDF page text |
-| Deterministic validators | Expected metadata, agreement between manifests and claims, heading presence, CSV row counts and counts of matching outcomes; duplicate and run-ID checks |
+| Deterministic validators | Expected metadata, agreement between manifests and claims, exact section-label line presence (not style validation), CSV row counts and counts of matching outcomes; duplicate and run-ID checks |
 | Optional local-model advice | Offline-compatible Ollama chat interface; explicit opt-in; verifies quoted excerpts and labels all advice as human review |
 | Evidence register | Confirmed, inconsistent, missing and human review, with source locations and actionable suggestions |
 | Instructor report | JSON, Markdown and an offline HTML dashboard with filtering, manual scores and explicit approval before CSV download |
@@ -114,6 +114,6 @@ node tests/dashboard_logic.js  # optional mock-DOM JavaScript test
 python tests/acceptance_cohort.py --output /tmp/assessment-acceptance  # empty output directory
 ```
 
-Tested with Python 3.12.16 on Linux. Nineteen Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
+Tested with Python 3.12.16 on Linux. Twenty Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
 
 Maintainer: Faezeh Sadat Sajadi. Licensed under the [MIT License](LICENSE).
