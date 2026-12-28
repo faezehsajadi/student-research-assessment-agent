@@ -20,9 +20,13 @@ class Finding:
     next_step: str
     max_points: float
     suggested_points: float | None = None
+    provenance: dict | None = None
 
     def as_dict(self):
-        return asdict(self)
+        out = asdict(self)
+        if self.provenance is None:
+            out.pop("provenance")
+        return out
 
 def evaluate(root: Path, c: dict) -> Finding:
     k = c["kind"]
@@ -32,6 +36,11 @@ def evaluate(root: Path, c: dict) -> Finding:
             points = c["points"] if status=="confirmed" else 0
         return Finding(c["id"], c["label"], status, evidence, detail, next_step, c["points"], points)
     path=c.get("path")
+    if k == "narrative_count":
+        from .narrative import verify_count
+        outcome = verify_count(root, c)
+        return Finding(c["id"], c["label"], outcome.status, outcome.evidence, outcome.detail,
+                       outcome.next_step, c["points"], None, outcome.provenance)
     if k=="manual":
         return result("human_review", [], "Scientific judgement is required. No automatic conclusion or grade.","Review the method and conclusions against the rubric.")
     try:

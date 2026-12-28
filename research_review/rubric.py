@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from .intake import InputError, MAX_TEXT
 
-KINDS = {"file", "field_equals", "fields_match", "section", "metric", "manual"}
+KINDS = {"file", "field_equals", "fields_match", "section", "metric", "manual", "narrative_count"}
 def load_rubric(path: Path) -> dict:
     if path.stat().st_size > MAX_TEXT:
         raise InputError("Rubric too large")
@@ -25,17 +25,25 @@ def load_rubric(path: Path) -> dict:
             raise InputError("Criterion requires nonnegative finite points")
         if c.get("auto_points",False) is not False and c.get("auto_points") is not True:
             raise InputError("auto_points must be boolean")
-        if c["kind"] == "manual" and c.get("auto_points"):
-            raise InputError("Human judgement may not receive automatic points")
+        if c["kind"] in {"manual", "narrative_count"} and c.get("auto_points"):
+            raise InputError("Manual and narrative-pilot checks may not receive automatic points")
         required = {"file":("path",), "field_equals":("path","key","expected"),
                     "fields_match":("path","key","other_path","other_key"),
                     "section":("path","heading"), "metric":("path","claims_path","claim_key","metric"),
+                    "narrative_count":("path","claims_path","manuscript_path","manifest_path"),
                     "manual":()}[c["kind"]]
         if any(k not in c for k in required):
             raise InputError(f"Criterion {c['id']} missing configuration")
         for k in required:
             if k!="expected" and (not isinstance(c[k],str) or not c[k]):
                 raise InputError(f"Criterion {c['id']} has invalid {k}")
+        if c["kind"]=="narrative_count":
+            if c["points"] != 0:
+                raise InputError("Narrative pilot findings are advisory and must have zero points")
+            if len({c[k] for k in required}) != len(required):
+                raise InputError("Narrative count requires four distinct artifacts")
+            if Path(c["manuscript_path"]).suffix.lower() not in {".md", ".docx"}:
+                raise InputError("Narrative count supports Markdown or DOCX")
         if c["kind"]=="metric":
             if c["metric"] not in {"row_count","count_equals"}:
                 raise InputError("Unsupported metric")

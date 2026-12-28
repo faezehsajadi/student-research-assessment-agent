@@ -1,0 +1,644 @@
+[
+  {
+    "id": "N01",
+    "description": "Existing example",
+    "expected_status": "confirmed",
+    "observed_status": "confirmed",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "S13",
+    "description": "Prose disagrees with consistent JSON and log",
+    "expected_status": "inconsistent",
+    "observed_status": "inconsistent",
+    "expected_claims": [
+      [
+        20,
+        20,
+        "synthetic-run-01",
+        "20 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        20,
+        20,
+        "synthetic-run-01",
+        "20 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 20
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N03",
+    "description": "Slash notation",
+    "expected_status": "confirmed",
+    "observed_status": "confirmed",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18/20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18/20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N04",
+    "description": "Out-of notation with whitespace",
+    "expected_status": "confirmed",
+    "observed_status": "confirmed",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 out of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 out of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N05",
+    "description": "Paper identifies a different run",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "other-run",
+        "18 of 20 test cases passed in other-run."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "other-run",
+        "18 of 20 test cases passed in other-run."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N06",
+    "description": "Structured denominator differs",
+    "expected_status": "inconsistent",
+    "observed_status": "inconsistent",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 19,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N07",
+    "description": "Paper numerator is smaller",
+    "expected_status": "inconsistent",
+    "observed_status": "inconsistent",
+    "expected_claims": [
+      [
+        17,
+        20,
+        "synthetic-run-01",
+        "17 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        17,
+        20,
+        "synthetic-run-01",
+        "17 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 17
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N08",
+    "description": "Quoted Markdown, not a direct claim",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N09",
+    "description": "No stated run",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N10",
+    "description": "Unsupported F1 metric",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N11",
+    "description": "Target language in preceding paragraph",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N12",
+    "description": "Fenced text, not a direct claim",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N13",
+    "description": "Multiple candidate counts",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ],
+      [
+        20,
+        20,
+        "synthetic-run-01",
+        "20 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ],
+      [
+        20,
+        20,
+        "synthetic-run-01",
+        "20 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 2,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N14",
+    "description": "Ancillary references missing",
+    "expected_status": "confirmed",
+    "observed_status": "confirmed",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N15",
+    "description": "Evidence file absent",
+    "expected_status": "missing",
+    "observed_status": "missing",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N16",
+    "description": "Duplicate observation row",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N17",
+    "description": "Wrong evidence run",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N18",
+    "description": "Impossible reported count",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N19",
+    "description": "Claim only in Discussion",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N20",
+    "description": "DOCX styled Results body paragraph",
+    "expected_status": "confirmed",
+    "observed_status": "confirmed",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 20,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  },
+  {
+    "id": "N21",
+    "description": "Structured count not measured",
+    "expected_status": "missing",
+    "observed_status": "missing",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N22",
+    "description": "Duplicate JSON count key",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N23",
+    "description": "Mixed CSV runs",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        20,
+        "synthetic-run-01",
+        "18 of 20 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N24",
+    "description": "Manuscript sentence is negated",
+    "expected_status": "human_review",
+    "observed_status": "human_review",
+    "expected_claims": [],
+    "observed_claims": [],
+    "matched_claims": 0,
+    "binding_present": false,
+    "counts": null
+  },
+  {
+    "id": "N25",
+    "description": "JSON/CSV both agree but paper denominator differs",
+    "expected_status": "inconsistent",
+    "observed_status": "inconsistent",
+    "expected_claims": [
+      [
+        18,
+        21,
+        "synthetic-run-01",
+        "18 of 21 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "observed_claims": [
+      [
+        18,
+        21,
+        "synthetic-run-01",
+        "18 of 21 test cases passed in synthetic-run-01."
+      ]
+    ],
+    "matched_claims": 1,
+    "binding_present": true,
+    "counts": {
+      "manuscript": {
+        "tested": 21,
+        "passed": 18
+      },
+      "structured": {
+        "tested": 20,
+        "passed": 18
+      },
+      "observed": {
+        "tested": 20,
+        "passed": 18
+      }
+    }
+  }
+]

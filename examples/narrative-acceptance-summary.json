@@ -1,0 +1,23 @@
+{
+  "suite": "fixed synthetic deterministic narrow-count acceptance",
+  "cases": 25,
+  "status_matches": 25,
+  "labelled_claims": 18,
+  "extracted_claims": 18,
+  "matched_claims": 18,
+  "fixture_precision": 1.0,
+  "fixture_recall": 1.0,
+  "confirmed_findings": 5,
+  "false_confirmations": 0,
+  "false_confirmation_rate": 0.0,
+  "statuses": {
+    "confirmed": 5,
+    "inconsistent": 4,
+    "human_review": 14,
+    "missing": 2
+  },
+  "s13_detected": true,
+  "external_ai_used": false,
+  "student_data_used": false,
+  "limitation": "Rule-conforming synthetic cases only; no general scientific prose or table understanding, real-world accuracy, or code execution measured."
+}
