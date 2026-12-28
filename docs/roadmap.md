@@ -1,4 +1,6 @@
 # Roadmap
+
+> **Architecture update (28 December 2026):** [Software Architecture Document](software-architecture.md), section 10, proposes the next release sequence, prioritizing manuscript claim extraction and evidence linking before institution-wide integration. The v0.1.0 baseline and the original work items below are retained for traceability. The immediate vertical slice is [issue #8](https://github.com/faezehsajadi/student-research-assessment-agent/issues/8).
 ## v0.1 — implemented prototype
 - [x] Instructor-configured rubric and objective checks
 - [x] Safe-path intake and file fingerprints
