@@ -10,7 +10,7 @@ def review(root: Path, rubric_path: Path, model=None):
     r=load_rubric(rubric_path)
     checks=[evaluate(root,c) for c in r["criteria"]]
     files=[]
-    for path in sorted({c[k] for c in r["criteria"] for k in ("path","other_path","claims_path") if k in c}):
+    for path in sorted({c[k] for c in r["criteria"] for k in ("path","other_path","claims_path","manuscript_path","manifest_path") if k in c}):
         try: files.append(fingerprint(root,path))
         except (OSError,ValueError): pass
     if model:

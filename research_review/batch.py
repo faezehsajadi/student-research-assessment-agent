@@ -2,7 +2,6 @@
 from __future__ import annotations
 import argparse
 from collections import Counter
-from dataclasses import asdict
 import hashlib
 from html import escape
 import json
@@ -39,7 +38,7 @@ def safe_dir(base: Path, relative: str) -> Path:
     return cur
 
 def snapshot(root, rubric):
-    paths={c[k] for c in rubric["criteria"] for k in ("path","other_path","claims_path") if k in c}
+    paths={c[k] for c in rubric["criteria"] for k in ("path","other_path","claims_path","manuscript_path","manifest_path") if k in c}
     paths.update(p for p in rubric.get("ai_documents",[]) if isinstance(p,str))
     out={}
     for p in sorted(paths):
@@ -62,7 +61,7 @@ def atomic_json(path,obj):
     temp.replace(path)
 
 def valid_cached(f,c):
-    return isinstance(f,dict) and f.get("id")==c["id"] and f.get("criterion")==c["label"] and f.get("status") in {"confirmed","inconsistent","missing","human_review"} and f.get("max_points")==c["points"] and all(k in f for k in ("detail","evidence","next_step","suggested_points"))
+    return isinstance(f,dict) and f.get("id")==c["id"] and f.get("criterion")==c["label"] and f.get("status") in {"confirmed","inconsistent","missing","human_review"} and f.get("max_points")==c["points"] and all(k in f for k in ("detail","evidence","next_step","suggested_points")) and (c["kind"] != "narrative_count" or isinstance(f.get("provenance"),dict))
 
 def assess_one(root, rubric, target, implementation):
     # Cache scoped to a single pseudonymous submission, never shared across students.
@@ -83,7 +82,7 @@ def assess_one(root, rubric, target, implementation):
     updated={}; findings=[]; rechecked=reused=0
     # The complete rubric hash is in the key, so grade-policy changes force re-evaluation.
     for c in rubric["criteria"]:
-        deps={c[k]:before[c[k]] for k in ("path","other_path","claims_path") if k in c}
+        deps={c[k]:before[c[k]] for k in ("path","other_path","claims_path","manuscript_path","manifest_path") if k in c}
         if c["kind"]=="manual":
             # Manual findings always remain unresolved; never reuse final scores or approval.
             deps=before
@@ -92,7 +91,7 @@ def assess_one(root, rubric, target, implementation):
         if isinstance(old,dict) and old.get("key")==key and valid_cached(old.get("finding"),c) and all(x.get("state")!="unreadable" for x in deps.values()):
             f=old["finding"]; reused+=1
         else:
-            f=asdict(evaluate(root,c)); rechecked+=1
+            f=evaluate(root,c).as_dict(); rechecked+=1
         updated[c["id"]]={"key":key,"finding":f};findings.append(f)
     if snapshot(root,rubric)!=before:
         raise InputError("Submission changed during assessment; retry the stable revision")

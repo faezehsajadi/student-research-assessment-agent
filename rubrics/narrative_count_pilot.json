@@ -1,0 +1,127 @@
+{
+  "name": "Narrative count pilot \u2014 synthetic demonstration",
+  "version": "0.2-pilot-1",
+  "ai_documents": [
+    "paper.md",
+    "slides.md"
+  ],
+  "criteria": [
+    {
+      "id": "scope",
+      "label": "Approved project title",
+      "kind": "field_equals",
+      "path": "submission.json",
+      "key": "title",
+      "expected": "Synthetic experiment: evaluating a threshold detector",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "paper",
+      "label": "Paper delivered",
+      "kind": "file",
+      "path": "paper.md",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "methods",
+      "label": "Methods heading present",
+      "kind": "section",
+      "path": "paper.md",
+      "heading": "Methods",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "slides",
+      "label": "Presentation delivered",
+      "kind": "file",
+      "path": "slides.md",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "code",
+      "label": "Source code delivered",
+      "kind": "file",
+      "path": "experiment.py",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "run",
+      "label": "Reported run matches manifest",
+      "kind": "fields_match",
+      "path": "submission.json",
+      "key": "run_id",
+      "other_path": "claims.json",
+      "other_key": "run_id",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "tested",
+      "label": "Number of test cases",
+      "kind": "metric",
+      "path": "results.csv",
+      "claims_path": "claims.json",
+      "claim_key": "tested",
+      "metric": "row_count",
+      "unique_key": "case_id",
+      "run_key": "run_id",
+      "points": 10,
+      "auto_points": true
+    },
+    {
+      "id": "passed",
+      "label": "Count of passing test cases",
+      "kind": "metric",
+      "path": "results.csv",
+      "claims_path": "claims.json",
+      "claim_key": "passed",
+      "metric": "count_equals",
+      "column": "passed",
+      "value": "true",
+      "allowed_values": [
+        "true",
+        "false"
+      ],
+      "unique_key": "case_id",
+      "run_key": "run_id",
+      "points": 10,
+      "auto_points": true
+    },
+    {
+      "id": "refs",
+      "label": "Reference export supplied",
+      "kind": "file",
+      "path": "references.bib",
+      "points": 5,
+      "auto_points": true
+    },
+    {
+      "id": "method_quality",
+      "label": "Scientific validity of the method",
+      "kind": "manual",
+      "points": 25
+    },
+    {
+      "id": "interpretation",
+      "label": "Interpretation and limitations",
+      "kind": "manual",
+      "points": 20
+    },
+    {
+      "id": "narrative_pass_count",
+      "label": "Manuscript / JSON / saved run count agreement",
+      "kind": "narrative_count",
+      "manuscript_path": "paper.md",
+      "manifest_path": "submission.json",
+      "claims_path": "claims.json",
+      "path": "results.csv",
+      "points": 0,
+      "auto_points": false
+    }
+  ]
+}

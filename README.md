@@ -16,6 +16,10 @@ Explore a fictional submission through intake, evidence checks, instructor revie
 
 **Want to help?** Start with the [good first issues](https://github.com/faezehsajadi/student-research-assessment-agent/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or suggest a small improvement in an issue. Please use fictional fixtures, explain the evidence checked, and include a test for changes to assessment logic.
 
+## Development preview: manuscript count verification
+
+The [narrative-count pilot](docs/narrative-count-pilot.md) is an opt-in first development slice toward v0.2. It extracts a narrowly supported numeric sentence from a Markdown/DOCX Results section and compares the manuscript, structured JSON and saved CSV from the same declared run. The synthetic S13 discrepancy is detected and the exact source span is saved. The default v0.1 rubric is unchanged; general prose, tables and local-model extraction remain planned.
+
 ## Assessment Pipeline — visual walkthrough
 
 [![Four-stage public test workflow](docs/assessment-pipeline.svg)](docs/assessment-pipeline.md)
