@@ -6,6 +6,8 @@ Research assessment should distinguish what a submission claims, what the eviden
 
 ![Horizontal system architecture](docs/architecture.svg)
 
+The [Software Architecture Document (SAD)](docs/software-architecture.md) describes the target product, current baseline versus planned modules, functional and security requirements, evaluation gates and incremental releases. See the [horizontal product architecture](docs/product-architecture.svg). The target is a design, not a claim that the full product is implemented.
+
 ## Try the public demo
 
 [**Open the interactive demo and animated trailer**](https://faezehsajadi.github.io/student-research-assessment-agent/)
