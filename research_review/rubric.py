@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 from .intake import InputError, MAX_TEXT
 
-KINDS = {"file", "field_equals", "fields_match", "section", "metric", "manual"}
+KINDS = {"file", "bibliography", "field_equals", "fields_match", "section", "metric", "manual"}
 def load_rubric(path: Path) -> dict:
     if path.stat().st_size > MAX_TEXT:
         raise InputError("Rubric too large")
@@ -27,7 +27,7 @@ def load_rubric(path: Path) -> dict:
             raise InputError("auto_points must be boolean")
         if c["kind"] == "manual" and c.get("auto_points"):
             raise InputError("Human judgement may not receive automatic points")
-        required = {"file":("path",), "field_equals":("path","key","expected"),
+        required = {"file":("path",), "bibliography":("path",), "field_equals":("path","key","expected"),
                     "fields_match":("path","key","other_path","other_key"),
                     "section":("path","heading"), "metric":("path","claims_path","claim_key","metric"),
                     "manual":()}[c["kind"]]
