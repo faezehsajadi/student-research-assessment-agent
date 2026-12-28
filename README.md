@@ -6,6 +6,14 @@ Research assessment should distinguish what a submission claims, what the eviden
 
 ![Horizontal system architecture](docs/architecture.svg)
 
+## Try the public demo
+
+[**Open the interactive demo and animated trailer**](https://faezehsajadi.github.io/student-research-assessment-agent/)
+
+Explore a fictional submission through intake, evidence checks, instructor review and the results dashboard. No account or installation is required. The web demo uses synthetic records; the local assessment engine is the software prototype. Actual university data must remain private.
+
+**Want to help?** Start with the [good first issues](https://github.com/faezehsajadi/student-research-assessment-agent/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), or suggest a small improvement in an issue. Please use fictional fixtures, explain the evidence checked, and include a test for changes to assessment logic.
+
 ## Assessment Pipeline — visual walkthrough
 
 [![Four-stage public test workflow](docs/assessment-pipeline.svg)](docs/assessment-pipeline.md)
