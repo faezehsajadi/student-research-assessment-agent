@@ -29,7 +29,7 @@ def evaluate(root: Path, c: dict) -> Finding:
     k = c["kind"]
     def result(status, evidence, detail, next_step):
         points = None
-        if c.get("auto_points") and status in {"confirmed", "missing", "inconsistent"}:
+        if k != "bibliography" and c.get("auto_points") and status in {"confirmed", "missing", "inconsistent"}:
             points = c["points"] if status=="confirmed" else 0
         return Finding(c["id"], c["label"], status, evidence, detail, next_step, c["points"], points)
     path=c.get("path")

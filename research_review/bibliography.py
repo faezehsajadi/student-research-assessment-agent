@@ -10,7 +10,9 @@ _RIS_FIELDS = {"TI": "title", "T1": "title", "AU": "author", "A1": "author",
 
 def _ris(text):
     fields = None
-    for line in text.splitlines():
+    lines = iter(text.splitlines())
+    seen_record = False
+    for line in lines:
         if not line.strip():
             continue
         if line[0].isspace() and fields:
@@ -21,6 +23,10 @@ def _ris(text):
         if not match:
             raise ValueError("Invalid RIS line")
         tag, value = match.groups()
+        if tag == "EF":
+            if not seen_record or fields is not None or value or any(rest.strip() for rest in lines):
+                raise ValueError("Invalid RIS end marker")
+            return
         if tag == "TY":
             if fields is not None or not value:
                 raise ValueError("Invalid RIS record start")
@@ -30,6 +36,7 @@ def _ris(text):
         elif tag == "ER":
             if value:
                 raise ValueError("Invalid RIS record end")
+            seen_record = True
             yield fields
             fields = None
         else:
@@ -39,8 +46,10 @@ def _ris(text):
 
 
 _SPACE = re.compile(r"(?:\s+|%[^\n]*)*")
+_COMMENT = re.compile(r"@comment\s*(?=[{(])", re.IGNORECASE)
 _ENTRY = re.compile(r"@([a-zA-Z]+)\s*([({])\s*[^,\s{}()]+\s*,")
 _FIELD = re.compile(r"([a-zA-Z][\w.-]*)\s*=\s*")
+_CLOSING = {"{": "}", "(": ")", '"': '"'}
 _NUMBER = re.compile(r"\d+")
 
 
@@ -51,33 +60,44 @@ def _value(text, start):
         return number.end(), True
     if start == len(text) or text[start] not in '{"':
         raise ValueError("Expected a literal field value")
-    closing = '}' if text[start] == '{' else '"'
-    depth = 0
+    end = _delimited_end(text, start)
+    return end, bool(text[start + 1:end - 1].strip(" \t\r\n{}"))
+
+
+def _delimited_end(text, start):
+    """Scan a literal or comment without interpreting its contents as entries."""
+    stack = [_CLOSING[text[start]]]
     pos = start + 1
     while pos < len(text):
         char = text[pos]
         if char == '\\':
             pos += 2
             continue
-        if char == closing and depth == 0:
-            return pos + 1, bool(text[start + 1:pos].strip(" \t\r\n{}"))
-        if char == '{':
-            depth += 1
+        if char == stack[-1]:
+            stack.pop()
+            if not stack:
+                return pos + 1
+        elif char == '{':
+            stack.append('}')
+        elif char == '(' and stack[-1] == ')':
+            stack.append(')')
         elif char == '}':
-            if not depth:
-                raise ValueError("Unbalanced braces")
-            depth -= 1
+            raise ValueError("Unbalanced braces")
         pos += 1
-    raise ValueError("Unterminated field")
+    raise ValueError("Unterminated field or comment")
 
 
 def _bibtex(text):
     pos = _SPACE.match(text).end()
     while pos < len(text):
+        comment = _COMMENT.match(text, pos)
+        if comment:
+            pos = _SPACE.match(text, _delimited_end(text, comment.end())).end()
+            continue
         entry = _ENTRY.match(text, pos)
-        if not entry or entry[1].lower() in {"comment", "preamble", "string"}:
+        if not entry or entry[1].lower() in {"preamble", "string"}:
             raise ValueError("Expected a bibliography entry")
-        closing = "}" if entry[2] == "{" else ")"
+        closing = _CLOSING[entry[2]]
         pos = _SPACE.match(text, entry.end()).end()
         fields = []
         while not text.startswith(closing, pos):

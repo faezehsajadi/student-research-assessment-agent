@@ -104,7 +104,7 @@ The synthetic fixture generator is supplied for reproducibility, but the agent r
 
 ### Checking reference fields
 
-This criterion checks the fields in an export without assigning points.
+This criterion leaves the suggested score blank even when `auto_points` is enabled.
 
 ```json
 {"id":"reference_fields","label":"Reference fields","kind":"bibliography","path":"references.bib","points":0}
@@ -115,9 +115,11 @@ are `TI`/`T1`, `AU`/`A1` and `PY`/`Y1`. Multiple RIS authors are expected. A dup
 field makes the check inconsistent. The report identifies the first ten affected records by
 number and counts any others without copying their values.
 
-Use ordinary RIS records between `TY` and `ER`, or BibTeX entries with braced, quoted or numeric
-values. Unsupported syntax such as BibTeX macros or concatenation requires human review. Source
-authenticity remains unverified. The example rubric's `file` criterion still checks presence only.
+Use RIS records between `TY` and `ER`, optionally followed by a final empty `EF` marker.
+BibTeX entries can have braced, quoted or numeric values. The checker skips `@comment` blocks.
+Unsupported syntax such as BibTeX macros or concatenation requires human review. If the export
+changes during the check, review a stable copy. Source authenticity remains unverified.
+The example rubric's `file` criterion still checks presence only.
 
 ### Optional offline AI advisory mode
 

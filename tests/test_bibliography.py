@@ -2,26 +2,35 @@
 import json
 import tempfile
 import unittest
+from hashlib import sha256
 from pathlib import Path
+from unittest.mock import patch
 
 from research_review.agent import review
+from research_review.bibliography import check_bibliography
 
 
 class BibliographyTests(unittest.TestCase):
-    def check(self, filename, text):
+    def check(self, filename, text, *, auto_points=False, changed=False):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / filename).write_text(text, encoding="utf-8")
+            self.export = root / filename
+            data = text.encode("utf-8")
+            self.export.write_bytes(data)
             rubric = root / "rubric.json"
             rubric.write_text(json.dumps({"criteria": [
                 {"id": "refs", "label": "Reference fields", "kind": "bibliography",
-                 "path": filename, "points": 0}
+                 "path": filename, "points": 5, "auto_points": auto_points}
             ]}), encoding="utf-8")
             report = review(root, rubric)
+        fingerprint = {"file": filename, "bytes": len(data), "sha256": sha256(data).hexdigest()}
+        self.assertEqual(report["file_fingerprints"], [] if changed else [fingerprint])
         finding, = report["findings"]
         self.assertEqual(finding["evidence"], [filename])
         self.assertIn("authenticity is unverified", finding["detail"])
         self.assertIsNone(finding["suggested_points"])
+        self.assertEqual(report["suggested_max"], 0)
+        self.assertEqual(report["suggested_points_subtotal"], 0)
         return finding
 
     def test_bibtex_multiline_values_and_embedded_field_names(self):
@@ -101,3 +110,41 @@ ER  -
 """)
         self.assertEqual(result["status"], "inconsistent")
         self.assertIn("duplicate author", result["detail"])
+
+    def test_bibliography_never_suggests_points(self):
+        for text in ("@misc{item,author={Example},title={Sample},year=2026}",
+                     "@misc{item,title={Sample}}", "@misc{item,year=2026,year=2025}"):
+            with self.subTest(text=text):
+                self.check("sample.bib", text, auto_points=True)
+
+    def test_replaced_export_needs_a_fresh_review(self):
+        def replace_after_read(text, suffix):
+            self.export.write_text("@misc{replacement,year=2025}", encoding="utf-8")
+            return check_bibliography(text, suffix)
+
+        with patch("research_review.validators.check_bibliography", side_effect=replace_after_read):
+            finding = self.check("sample.bib", "@misc{x,title={Title},author={Example},year=2026}",
+                                 changed=True)
+        self.assertEqual(finding["status"], "human_review")
+        self.assertIn("changed", finding["detail"])
+
+    def test_bibtex_comments_are_not_records(self):
+        text = """@Comment{An example @misc{ignored, year=1999}}
+@misc{one, title={Example}, author={Example}, year=2026}
+@comment(A note with (parentheses))
+@book{two, title="Second", year=2025}
+"""
+        finding = self.check("sample.bib", text)
+        self.assertEqual(finding["status"], "missing")
+        self.assertIn("Record 2", finding["detail"])
+        self.assertIn("missing author", finding["detail"])
+        self.assertEqual(self.check("sample.bib", text + "@comment{unfinished")["status"],
+                         "human_review")
+
+    def test_ris_allows_only_a_final_empty_ef_after_er(self):
+        record = "TY  - JOUR\nAU  - Example\nTI  - Test\nPY  - 2026\nER  -\n"
+        self.assertEqual(self.check("sample.ris", record + "EF  -\n\n")["status"], "confirmed")
+        for text in ("EF  -\n", "TY  - JOUR\nEF  -\nER  -", record + "EF  - value",
+                     record + "EF  -\n" + record):
+            with self.subTest(text=text):
+                self.assertEqual(self.check("sample.ris", text)["status"], "human_review")
