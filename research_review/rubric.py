@@ -36,6 +36,10 @@ def load_rubric(path: Path) -> dict:
         for k in required:
             if k!="expected" and (not isinstance(c[k],str) or not c[k]):
                 raise InputError(f"Criterion {c['id']} has invalid {k}")
+        if c["kind"] == "section" and "heading_level" in c:
+            level = c["heading_level"]
+            if type(level) is not int or not 1 <= level <= 9:
+                raise InputError("heading_level must be an integer from 1 to 9")
         if c["kind"]=="metric":
             if c["metric"] not in {"row_count","count_equals"}:
                 raise InputError("Unsupported metric")
