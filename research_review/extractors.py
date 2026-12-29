@@ -15,6 +15,7 @@ class Excerpt:
 
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 DRAW = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+WORD_SEPARATORS = {WORD + "tab": "\t", WORD + "ptab": "\t", WORD + "br": "\n", WORD + "cr": "\n"}
 
 def _xml(z: zipfile.ZipFile, name: str):
     info = z.getinfo(name)
@@ -60,7 +61,11 @@ def extract(root: Path, path: str, *, heading_styles: bool = False) -> list[Exce
             levels = _heading_levels(z) if heading_styles else {}
             out = []
             for i, para in enumerate(doc.iter(WORD + "p"), 1):
-                text = "".join(n.text or "" for n in para.iter(WORD + "t")).strip()
+                # Run boundaries add no text, but explicit tabs and breaks separate fragments.
+                text = "".join(
+                    (n.text or "") if n.tag == WORD + "t" else WORD_SEPARATORS.get(n.tag, "")
+                    for n in para.iter()
+                ).strip()
                 if text:
                     style = para.find(f"{WORD}pPr/{WORD}pStyle")
                     key = style.get(WORD + "val", "") if style is not None else ""
