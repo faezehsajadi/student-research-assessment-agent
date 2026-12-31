@@ -63,6 +63,13 @@ class BibliographyTests(unittest.TestCase):
                 "TY  - BOOK\nA1  - Example\nT1  - Second\nY1  - 2025/01/01\nER  -\n")
         self.assertEqual(self.check("sample.RIS", text)["status"], "confirmed")
 
+    def test_ris_indented_tag_cannot_fill_an_empty_title(self):
+        record = "TY  - JOUR\nAU  - Example\nPY  - 2026\nTI  -\n  {}\nER  -\n"
+        ambiguous = self.check("sample.ris", record.format("AB  - An abstract"), auto_points=True)
+        self.assertEqual(ambiguous["status"], "human_review")
+        continued = self.check("sample.ris", record.format("A title on the next line"))
+        self.assertEqual(continued["status"], "confirmed")
+
     def test_ris_reports_problems_by_record(self):
         finding = self.check("sample.ris", """TY  - JOUR
 TI  - First

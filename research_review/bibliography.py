@@ -15,11 +15,13 @@ def _ris(text):
     for line in lines:
         if not line.strip():
             continue
-        if line[0].isspace() and fields:
-            # An indented continuation belongs to the preceding field.
+        match = re.fullmatch(r"([A-Z][A-Z0-9])\s+-\s*(.*)", line.lstrip())
+        if line[0].isspace():
+            # An indented tag could start a new field instead of continuing the last.
+            if match or not fields:
+                raise ValueError("Invalid or ambiguous RIS continuation")
             fields[-1] = (fields[-1][0], True)
             continue
-        match = re.fullmatch(r"([A-Z][A-Z0-9])\s+-\s*(.*)", line)
         if not match:
             raise ValueError("Invalid RIS line")
         tag, value = match.groups()
