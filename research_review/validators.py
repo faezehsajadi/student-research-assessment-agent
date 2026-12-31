@@ -7,6 +7,7 @@ import json
 import re
 import zipfile
 import xml.etree.ElementTree as ET
+from .bibliography import check_bibliography
 from .extractors import extract
 from .intake import safe_file, read_json, read_text, InputError
 
@@ -28,13 +29,17 @@ def evaluate(root: Path, c: dict) -> Finding:
     k = c["kind"]
     def result(status, evidence, detail, next_step):
         points = None
-        if c.get("auto_points") and status in {"confirmed", "missing", "inconsistent"}:
+        if k != "bibliography" and c.get("auto_points") and status in {"confirmed", "missing", "inconsistent"}:
             points = c["points"] if status=="confirmed" else 0
         return Finding(c["id"], c["label"], status, evidence, detail, next_step, c["points"], points)
     path=c.get("path")
     if k=="manual":
         return result("human_review", [], "Scientific judgement is required. No automatic conclusion or grade.","Review the method and conclusions against the rubric.")
     try:
+        if k=="bibliography":
+            status, detail = check_bibliography(read_text(root, path), Path(path).suffix)
+            return result(status, [path], detail + " Reference authenticity is unverified.",
+                          "Inspect the export and verify the sources manually.")
         if k=="file":
             f=safe_file(root,path)
             if f.stat().st_size==0:

@@ -5,14 +5,30 @@ from .validators import evaluate, Finding
 from .rubric import load_rubric
 from .intake import fingerprint
 
+def _fingerprint(root, path):
+    try:
+        return fingerprint(root, path)
+    except (OSError, ValueError):
+        return None
+
 def review(root: Path, rubric_path: Path, model=None):
     if not root.is_dir(): raise ValueError("Submission folder does not exist")
     r=load_rubric(rubric_path)
-    checks=[evaluate(root,c) for c in r["criteria"]]
-    files=[]
-    for path in sorted({c[k] for c in r["criteria"] for k in ("path","other_path","claims_path") if k in c}):
-        try: files.append(fingerprint(root,path))
-        except (OSError,ValueError): pass
+    criteria = r["criteria"]
+    exports = {c["path"] for c in criteria if c["kind"] == "bibliography"}
+    before = {path: _fingerprint(root, path) for path in exports}
+    checks = [evaluate(root, c) for c in criteria]
+    keys = ("path", "other_path", "claims_path")
+    paths = sorted({c[k] for c in criteria for k in keys if k in c})
+    after = {path: _fingerprint(root, path) for path in paths}
+    changed = {path for path in exports if before[path] != after[path]}
+    for c, finding in zip(criteria, checks):
+        if any(c.get(k) in changed for k in keys):
+            finding.status = "human_review"
+            finding.suggested_points = None
+            finding.detail = "The reference export changed during review. Reference authenticity is unverified."
+            finding.next_step = "Review a stable copy of the export."
+    files = [f for path, f in after.items() if f is not None and path not in changed]
     if model:
         try:
             from .ai_review import advisory_review

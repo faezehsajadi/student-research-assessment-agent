@@ -93,6 +93,7 @@ The synthetic fixture generator is supplied for reproducibility, but the agent r
 | Kind | Required keys after id, label, kind, points |
 |---|---|
 | file | path |
+| bibliography | path to a .bib or .ris export |
 | field_equals | path, key, expected |
 | fields_match | path, key, other_path, other_key |
 | section | path, heading |
@@ -100,6 +101,25 @@ The synthetic fixture generator is supplied for reproducibility, but the agent r
 | manual | no additional keys |
 
 `auto_points: true` is an explicit rubric choice for objective checks only. Otherwise the suggested score is blank. Every criterion requires human review before grading. The provided 100-point rubric is an illustrative example; it is not a university rubric.
+
+### Checking reference fields
+
+This criterion leaves the suggested score blank even when `auto_points` is enabled.
+
+```json
+{"id":"reference_fields","label":"Reference fields","kind":"bibliography","path":"references.bib","points":0}
+```
+
+Each record needs a nonempty title, author and year for this check. In RIS the corresponding tags
+are `TI`/`T1`, `AU`/`A1` and `PY`/`Y1`. Multiple RIS authors are expected. A duplicate single-value
+field makes the check inconsistent. The report identifies the first ten affected records by
+number and counts any others without copying their values.
+
+Use RIS records between `TY` and `ER`, optionally followed by a final empty `EF` marker.
+BibTeX entries can have braced, quoted or numeric values. The checker skips `@comment` blocks.
+Unsupported syntax such as BibTeX macros or concatenation requires human review. If the export
+changes during the check, review a stable copy. Source authenticity remains unverified.
+The example rubric's `file` criterion still checks presence only.
 
 ### Optional offline AI advisory mode
 
