@@ -60,7 +60,7 @@ python -m research_review --submission examples/complete --rubric rubrics/generi
 python -m research_review --submission examples/inconsistent --rubric rubrics/generic_research_project.json --output reports/inconsistent
 ```
 
-Open `reports/inconsistent/review.html` locally in your browser. No server or network access is required. Use `python3` instead of `python` if needed on Linux. Optional package install: `python -m pip install -e .`. To extract PDF text, install the optional dependency via `python -m pip install -e ".[pdf]"`.
+Open `reports/inconsistent/review.html` locally in your browser. No server or network access is required. Use `python3` instead of `python` if needed on Linux. Optional package install: `python -m pip install -e .`. Optional PDF extraction requires Linux and the audited pypdf 7.4.2 release (with pinned typing-extensions 4.16.0 for Python 3.10 only). Install the hash-verified wheel with `python -m pip install --only-binary=:all: --require-hashes -r security/pdf-requirements.txt`. The core works without PDF support. On other platforms, or when resource limits cannot be applied, PDF criteria go to manual review. See [PDF resource boundaries](#pdf-resource-boundaries).
 
 ## Worked example (synthetic, not student records)
 
@@ -153,3 +153,22 @@ python tests/acceptance_cohort.py --output /tmp/assessment-acceptance  # empty o
 Tested with Python 3.12.16 on Linux. Twenty Python tests and the mock-DOM JavaScript workflow test passed; the real-browser smoke test is included but could not run in the build environment because Chromium was unavailable. No live student data or optional live AI model was tested.
 
 Maintainer: Faezeh Sadat Sajadi. Licensed under the [MIT License](LICENSE).
+
+
+## PDF resource boundaries
+
+PDF parsing is performed in a separate Linux worker process, not in the review process. Only a bounded, private temporary snapshot is provided; the original document remains unchanged. The trusted installed worker is staged as a read-only script under a fixed filename, launched by an absolute interpreter path with fixed arguments and no shell. No submission path or supplied script is used as a command. The worker uses the pinned pypdf version and applies hard OS ceilings before importing it:
+
+| Limit | Budget |
+|---|---:|
+| Input file | 20 MiB |
+| Pages | 100 |
+| Total extracted UTF-8 text | 2 MiB |
+| Worker address space | 512 MiB |
+| Worker CPU time | 8 seconds |
+| Parent wall-clock timeout | 12 seconds |
+| Worker output file | 16 MiB |
+
+Encrypted, oversized, malformed or timed-out files, unavailable limits, incompatible dependencies and abnormal worker exits cannot provide partial evidence; they require manual review. Unsupported platforms fail closed rather than parsing in the parent. Worker input/output are temporary and no user credentials are passed in its environment.
+
+The version pin addresses [GHSA-vxwm-8m4v-3m2w](https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w); periodic dependency audits and review are still necessary. This resource-bounded subprocess is **not a full filesystem/network sandbox**. For untrusted submissions, run the application inside a separate disposable, least-privilege environment with no account credentials, network or shared personal files. Resource limits do not establish that a parser or document is malware-free.

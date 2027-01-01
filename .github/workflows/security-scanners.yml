@@ -1,0 +1,100 @@
+name: Security scanners
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  semgrep:
+    name: Semgrep CE
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned scanner from PyPI
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I -m venv "$RUNNER_TEMP/semgrep-venv"
+          "$RUNNER_TEMP/semgrep-venv/bin/python" -I -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple "semgrep==1.190.0"
+      - name: Scan source and tests without executing project code
+        env:
+          SEMGREP_SEND_METRICS: 'off'
+        run: |
+          "$RUNNER_TEMP/semgrep-venv/bin/semgrep" scan --config p/default --metrics off --strict --error --disable-nosem --verbose .
+
+  osv:
+    name: OSV-Scanner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Download and verify official OSV-Scanner release
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 --output osv-scanner https://github.com/google/osv-scanner/releases/download/v2.8.1/osv-scanner_linux_amd64
+          printf '%s  %s\n' '57f5f728d1d2e5fe74c38e9e900d3ce707316b206360cfc3a798eb997d183b1f' 'osv-scanner' | sha256sum --check --strict
+          chmod 0700 osv-scanner
+          ./osv-scanner --version
+      - name: Verify the audited dependency declarations
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -I - <<'PY'
+          import os
+          import pathlib
+          import tomllib
+
+          path = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "pyproject.toml"
+          metadata = tomllib.loads(path.read_text(encoding="utf-8"))
+          project = metadata["project"]
+          build = metadata["build-system"]
+          if (project.get("dependencies") != []
+              or project.get("optional-dependencies") != {"pdf": ["pypdf==7.4.2", "typing-extensions==4.16.0; python_version < '3.11'"]}
+              or project.get("dynamic", [])
+              or build.get("requires") != ["setuptools>=68"]):
+              raise SystemExit("Dependency declarations changed: review and update the audited dependency resolution.")
+          PY
+      - name: Resolve build and all pinned optional PDF packages without installing them
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/osv-audit"
+          python -I -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/osv-audit/resolution.json" "setuptools>=68" "pypdf==7.4.2" "typing-extensions==4.16.0"
+          python -I - <<'PY'
+          import json
+          import os
+          import pathlib
+          import re
+
+          audit = pathlib.Path(os.environ["RUNNER_TEMP"]) / "osv-audit"
+          report = json.loads((audit / "resolution.json").read_text(encoding="utf-8"))
+          pins = []
+          for item in report["install"]:
+              name = item["metadata"]["name"]
+              version = item["metadata"]["version"]
+              if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", name) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.!+_-]*", version):
+                  raise SystemExit("Unexpected package metadata; review before scanning.")
+              pins.append(f"{name}=={version}")
+          if not pins:
+              raise SystemExit("No dependencies resolved; cannot claim a clean scan.")
+          (audit / "requirements.txt").write_text("\n".join(sorted(pins)) + "\n", encoding="utf-8")
+          print(f"Resolved {len(pins)} packages for the Linux audit including the Python 3.10 compatibility package.")
+          PY
+      - name: Scan resolved dependencies and repository lockfiles
+        run: |
+          "$RUNNER_TEMP/osv-scanner" scan source --no-resolve --no-call-analysis=go --lockfile "$RUNNER_TEMP/osv-audit/requirements.txt" --recursive .
