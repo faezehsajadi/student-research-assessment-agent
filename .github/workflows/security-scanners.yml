@@ -65,7 +65,7 @@ jobs:
           project = metadata["project"]
           build = metadata["build-system"]
           if (project.get("dependencies") != []
-              or project.get("optional-dependencies") != {"pdf": ["pypdf>=5,<7"]}
+              or project.get("optional-dependencies") != {"pdf": ["pypdf==7.4.2"]}
               or project.get("dynamic", [])
               or build.get("requires") != ["setuptools>=68"]):
               raise SystemExit("Dependency declarations changed: review and update the audited dependency resolution.")
@@ -74,7 +74,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           mkdir -p "$RUNNER_TEMP/osv-audit"
-          python -I -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/osv-audit/resolution.json" "setuptools>=68" "pypdf>=5,<7"
+          python -I -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/osv-audit/resolution.json" "setuptools>=68" "pypdf==7.4.2"
           python -I - <<'PY'
           import json
           import os

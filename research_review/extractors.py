@@ -49,19 +49,7 @@ def extract(root: Path, path: str) -> list[Excerpt]:
                     out.append(Excerpt(f"{path}:slide file {i}", text))
         return out
     if ext == ".pdf":
-        try:
-            from pypdf import PdfReader
-        except ImportError as exc:
-            raise InputError("Optional PDF support is not installed (install pypdf)") from exc
-        reader = PdfReader(p)
-        if reader.is_encrypted or len(reader.pages) > 100:
-            raise InputError("Encrypted PDF or more than 100 pages; manual review required")
-        out = []
-        for i, page in enumerate(reader.pages, 1):
-            text = page.extract_text() or ""
-            if len(text.encode("utf-8")) > MAX_TEXT:
-                raise InputError("Page exceeds text extraction budget")
-            if text.strip():
-                out.append(Excerpt(f"{path}:page {i}", text.strip()))
-        return out
+        from .pdf_extract import extract_pdf
+        return [Excerpt(f"{path}:page {index}", text)
+                for index, text in extract_pdf(p)]
     raise InputError("Unsupported extraction format; manual review required")
