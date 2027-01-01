@@ -81,6 +81,7 @@ def extract_pdf(source: Path) -> list[tuple[int, str]]:
                     stdout=result_file,
                     stderr=subprocess.DEVNULL,
                     close_fds=True,
+                    shell=False,
                     timeout=policy.WALL_SECONDS,
                     check=False,
                 )

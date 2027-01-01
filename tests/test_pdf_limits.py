@@ -172,6 +172,34 @@ class PdfExtractionTests(unittest.TestCase):
                          [("paper.pdf:page 1", "Evidence heading")])
         self.assertEqual(self.path.read_bytes(), before)
 
+    def test_worker_command_and_environment_are_not_submission_controlled(self):
+        odd_path = self.root / "paper with spaces; sample.pdf"
+        synthetic_pdf(odd_path)
+        original = subprocess.run
+        observed = []
+
+        def capture(command, **kwargs):
+            observed.append((command, kwargs.copy()))
+            return original(command, **kwargs)
+
+        with patch.dict(os.environ, {"SYNTHETIC_SECRET_MARKER": "not-a-real-secret"}):
+            with patch("research_review.pdf_extract.subprocess.run", side_effect=capture):
+                excerpts = extract(self.root, odd_path.name)
+
+        self.assertEqual(excerpts[0].text, "Evidence heading")
+        self.assertEqual(len(observed), 1)
+        command, kwargs = observed[0]
+        self.assertEqual(command, [sys.executable, "-I", "-B", str(Path(policy.__file__).resolve())])
+        self.assertNotIn(str(odd_path), command)
+        self.assertFalse(kwargs["shell"])
+        self.assertTrue(kwargs["close_fds"])
+        self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
+        self.assertEqual(kwargs["stderr"], subprocess.DEVNULL)
+        self.assertEqual(kwargs["timeout"], policy.WALL_SECONDS)
+        self.assertEqual(set(kwargs["env"]), {"HOME", "TMPDIR", "LANG"})
+        self.assertNotIn("SYNTHETIC_SECRET_MARKER", kwargs["env"])
+        self.assertNotEqual(Path(kwargs["cwd"]), self.root)
+
     def test_malformed_pdf_and_manual_review(self):
         self.path.write_bytes(b"not a PDF")
         with self.assertRaisesRegex(InputError, "manual review"):
