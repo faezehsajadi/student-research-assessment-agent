@@ -63,6 +63,7 @@ class BibliographyTests(unittest.TestCase):
 @book{two, title={\u3000{A title}}, author="A.\u00a0Author", year=2026}
 """)
         self.assertEqual(finding["status"], "missing")
+        self.assertIn("in 2 records.", finding["detail"])
         self.assertIn("Record 1: missing title, author, year.", finding["detail"])
         self.assertNotIn("Record 2:", finding["detail"])
 
