@@ -63,8 +63,20 @@ def evaluate(root: Path, c: dict) -> Finding:
                           "Values agree." if same else "Values differ between the declared field and its comparator.",
                           "Review underlying evidence." if same else "Reconcile the fields and document the correct version.")
         if k=="section":
-            spans=extract(root,path)
+            level = c.get("heading_level")
+            spans = extract(root, path, heading_styles=level is not None)
             target=c["heading"].casefold().strip()
+            if level is not None:
+                matches = [s for s in spans if s.text.casefold() == target]
+                for span in matches:
+                    if span.heading_level == level:
+                        return result("confirmed", [span.location],
+                                      f"Section label has the Word Heading {level} paragraph style.",
+                                      "Review layout, order and content manually.")
+                return result("human_review", [s.location for s in matches[:5]] or [path],
+                              f"Label found but Word Heading {level} style unverified." if matches
+                              else "No matching styled paragraph was found.",
+                              "Inspect the section label, style and layout in the original document.")
             for span in spans:
                 if any(re.sub(r"^#{1,6}\s+","",line).strip().casefold()==target for line in span.text.splitlines()):
                     return result("confirmed",[span.location],"Expected section label found as an exact extracted line. Heading style, layout, quality and order are not verified.","Review template styling and content manually.")

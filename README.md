@@ -28,7 +28,7 @@ Explore a fictional submission through intake, evidence checks, instructor revie
 |---|---|
 | Safe intake | Checks required files and safe relative paths; fingerprints reviewed files with SHA-256 |
 | Read-only extraction | Text/Markdown, DOCX paragraphs, PPTX slide-file text, optional PDF page text |
-| Deterministic validators | Expected metadata, agreement between manifests and claims, exact section-label line presence (not style validation), CSV row counts and counts of matching outcomes; duplicate and run-ID checks |
+| Deterministic validators | Expected metadata, agreement between manifests and claims, exact section-label line presence, optional Word heading styles, CSV row counts and counts of matching outcomes; duplicate and run-ID checks |
 | Optional local-model advice | Offline-compatible Ollama chat interface; explicit opt-in; verifies quoted excerpts and labels all advice as human review |
 | Evidence register | Confirmed, inconsistent, missing and human review, with source locations and actionable suggestions |
 | Instructor report | JSON, Markdown and an offline HTML dashboard with filtering, manual scores and explicit approval before CSV download |
@@ -96,9 +96,22 @@ The synthetic fixture generator is supplied for reproducibility, but the agent r
 | bibliography | path to a .bib or .ris export |
 | field_equals | path, key, expected |
 | fields_match | path, key, other_path, other_key |
-| section | path, heading |
+| section | path, heading, optional heading_level for DOCX |
 | metric | path, claims_path, claim_key, metric (row_count or count_equals); count_equals needs column and value; optional unique_key, run_key, allowed_values |
 | manual | no additional keys |
+
+By default a section check locates an exact label line. To require a Word paragraph
+style as well, specify a heading level from 1 to 9.
+
+```json
+{"id":"methods","label":"Methods heading","kind":"section","path":"paper.docx","heading":"Methods","heading_level":2,"points":0}
+```
+
+The whole paragraph must match the label. The check resolves its explicit paragraph
+style in Word's style definitions by name (Heading 2 in this example). A matching
+line of body text is insufficient. If the style cannot be confirmed, the result
+is human review with up to five matching locations. Other formats, inherited or
+custom styles, layout and template compliance require manual review.
 
 `auto_points: true` is an explicit rubric choice for objective checks only. Otherwise the suggested score is blank. Every criterion requires human review before grading. The provided 100-point rubric is an illustrative example; it is not a university rubric.
 

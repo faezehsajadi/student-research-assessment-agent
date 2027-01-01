@@ -11,9 +11,11 @@ from .intake import safe_file, read_text, InputError, MAX_TEXT
 class Excerpt:
     location: str
     text: str
+    heading_level: int | None = None
 
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 DRAW = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+WORD_SEPARATORS = {WORD + "tab": "\t", WORD + "ptab": "\t", WORD + "br": "\n", WORD + "cr": "\n"}
 
 def _xml(z: zipfile.ZipFile, name: str):
     info = z.getinfo(name)
@@ -24,7 +26,30 @@ def _xml(z: zipfile.ZipFile, name: str):
         raise InputError("DTD/entity definitions are not permitted")
     return ET.fromstring(raw)
 
-def extract(root: Path, path: str) -> list[Excerpt]:
+def _heading_levels(z: zipfile.ZipFile) -> dict[str, int]:
+    """Map document-local paragraph style IDs to explicitly named Word headings."""
+    if "word/styles.xml" not in z.namelist():
+        return {}
+    levels = {}
+    seen = set()
+    for style in _xml(z, "word/styles.xml").findall(WORD + "style"):
+        key = style.get(WORD + "styleId")
+        if not key:
+            continue
+        if key in seen:
+            levels.pop(key, None)  # An ambiguous definition cannot establish the level.
+            continue
+        seen.add(key)
+        if style.get(WORD + "type") != "paragraph":
+            continue
+        name = style.find(WORD + "name")
+        if name is not None:
+            match = re.fullmatch(r"heading ([1-9])", name.get(WORD + "val", "").casefold())
+            if match:
+                levels[key] = int(match[1])
+    return levels
+
+def extract(root: Path, path: str, *, heading_styles: bool = False) -> list[Excerpt]:
     p = safe_file(root, path)
     ext = p.suffix.lower()
     if ext in {".md", ".txt", ".ris", ".bib"}:
@@ -33,9 +58,19 @@ def extract(root: Path, path: str) -> list[Excerpt]:
     if ext == ".docx":
         with zipfile.ZipFile(p) as z:
             doc = _xml(z, "word/document.xml")
-            return [Excerpt(f"{path}:paragraph {i}", text)
-                    for i, para in enumerate(doc.iter(WORD + "p"), 1)
-                    if (text := "".join(n.text or "" for n in para.iter(WORD + "t")).strip())]
+            levels = _heading_levels(z) if heading_styles else {}
+            out = []
+            for i, para in enumerate(doc.iter(WORD + "p"), 1):
+                # Run boundaries add no text, but explicit tabs and breaks separate fragments.
+                text = "".join(
+                    (n.text or "") if n.tag == WORD + "t" else WORD_SEPARATORS.get(n.tag, "")
+                    for n in para.iter()
+                ).strip()
+                if text:
+                    style = para.find(f"{WORD}pPr/{WORD}pStyle")
+                    key = style.get(WORD + "val", "") if style is not None else ""
+                    out.append(Excerpt(f"{path}:paragraph {i}", text, levels.get(key)))
+            return out
     if ext == ".pptx":
         out = []
         with zipfile.ZipFile(p) as z:
