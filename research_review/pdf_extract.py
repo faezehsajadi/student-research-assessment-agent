@@ -61,20 +61,49 @@ def extract_pdf(source: Path) -> list[tuple[int, str]]:
     if sys.platform != "linux":
         raise InputError("Resource-bounded PDF extraction requires Linux; manual review required")
 
-    worker = Path(policy.__file__).resolve()
+    # Select only the interpreter that is already running this trusted
+    # application, not a program supplied by the submission or found on PATH.
+    # Preserve the absolute virtual-environment interpreter pathname.
+    interpreter = Path(sys.executable)
+    if not interpreter.is_absolute() or not interpreter.is_file():
+        raise InputError("Trusted Python interpreter unavailable; manual review required")
+    # Python uses argv[0] and PATH to identify its virtual environment.
+    # Require the fixed python3 name to identify the very same interpreter.
+    # No inherited PATH and no lookup in a submission directory are used.
+    try:
+        if not (interpreter.parent / "python3").samefile(interpreter):
+            raise OSError("Fixed interpreter name does not identify the trusted runtime")
+    except OSError as exc:
+        raise InputError("Trusted Python interpreter alias unavailable; manual review required") from exc
+
     with TemporaryDirectory(prefix="research-review-pdf-") as directory:
         root = Path(directory)
         _snapshot(source, root / "input.pdf")
         output = root / "result.json"
 
+        # Stage a read-only copy of the installed application worker, not a
+        # student-provided script. Both child input names and argv are fixed.
+        # Source PDF bytes never form an executable path, option or command.
+        try:
+            installed_worker = Path(policy.__file__).resolve(strict=True)
+            if not installed_worker.is_file():
+                raise OSError("Worker is not a regular file")
+            staged_worker = root / "pdf_worker.py"
+            staged_worker.write_bytes(installed_worker.read_bytes())
+            staged_worker.chmod(0o400)
+        except OSError as exc:
+            raise InputError("Trusted PDF worker unavailable; manual review required") from exc
+
         # No shell, no inherited account tokens, no original file path, no
         # inherited stdin or arbitrary caller arguments. This constrains resource
         # exhaustion but does NOT isolate the filesystem or network from hostile code.
-        environment = {"HOME": directory, "TMPDIR": directory, "LANG": "C.UTF-8"}
+        environment = {"HOME": directory, "TMPDIR": directory, "LANG": "C.UTF-8",
+                       "PATH": str(interpreter.parent)}
         try:
             with output.open("wb") as result_file:
                 completed = subprocess.run(
-                    [sys.executable, "-I", "-B", str(worker)],
+                    ["python3", "-I", "-B", "pdf_worker.py"],
+                    executable=str(interpreter),
                     cwd=root,
                     env=environment,
                     stdin=subprocess.DEVNULL,

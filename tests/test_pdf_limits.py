@@ -179,6 +179,10 @@ class PdfExtractionTests(unittest.TestCase):
         observed = []
 
         def capture(command, **kwargs):
+            staged = Path(kwargs["cwd"]) / "pdf_worker.py"
+            self.assertEqual(staged.read_bytes(), Path(policy.__file__).read_bytes())
+            self.assertEqual(staged.stat().st_mode & 0o777, 0o400)
+            self.assertEqual((Path(kwargs["cwd"]) / "input.pdf").read_bytes(), odd_path.read_bytes())
             observed.append((command, kwargs.copy()))
             return original(command, **kwargs)
 
@@ -189,16 +193,50 @@ class PdfExtractionTests(unittest.TestCase):
         self.assertEqual(excerpts[0].text, "Evidence heading")
         self.assertEqual(len(observed), 1)
         command, kwargs = observed[0]
-        self.assertEqual(command, [sys.executable, "-I", "-B", str(Path(policy.__file__).resolve())])
+        self.assertEqual(command, ["python3", "-I", "-B", "pdf_worker.py"])
+        self.assertEqual(kwargs["executable"], sys.executable)
+        self.assertTrue(Path(kwargs["executable"]).is_absolute())
         self.assertNotIn(str(odd_path), command)
         self.assertFalse(kwargs["shell"])
         self.assertTrue(kwargs["close_fds"])
         self.assertEqual(kwargs["stdin"], subprocess.DEVNULL)
         self.assertEqual(kwargs["stderr"], subprocess.DEVNULL)
         self.assertEqual(kwargs["timeout"], policy.WALL_SECONDS)
-        self.assertEqual(set(kwargs["env"]), {"HOME", "TMPDIR", "LANG"})
+        self.assertEqual(set(kwargs["env"]), {"HOME", "TMPDIR", "LANG", "PATH"})
+        self.assertEqual(kwargs["env"]["PATH"], str(Path(sys.executable).parent))
+        self.assertTrue((Path(kwargs["env"]["PATH"]) / "python3").samefile(sys.executable))
         self.assertNotIn("SYNTHETIC_SECRET_MARKER", kwargs["env"])
         self.assertNotEqual(Path(kwargs["cwd"]), self.root)
+
+    def test_submission_named_worker_script_is_never_used(self):
+        # A harmless marker script supplied alongside the PDF must not run.
+        (self.root / "pdf_worker.py").write_text("raise SystemExit(99)\n")
+        synthetic_pdf(self.path)
+        self.assertEqual(extract(self.root, self.path.name)[0].text, "Evidence heading")
+
+    def test_missing_trusted_worker_stops_before_launch(self):
+        synthetic_pdf(self.path)
+        with patch.object(policy, "__file__", str(self.root / "missing-worker.py")):
+            with patch("research_review.pdf_extract.subprocess.run") as launch:
+                with self.assertRaisesRegex(InputError, "Trusted PDF worker unavailable"):
+                    extract(self.root, self.path.name)
+                launch.assert_not_called()
+
+    def test_relative_interpreter_stops_before_launch(self):
+        synthetic_pdf(self.path)
+        with patch("research_review.pdf_extract.sys.executable", "python"):
+            with patch("research_review.pdf_extract.subprocess.run") as launch:
+                with self.assertRaisesRegex(InputError, "Trusted Python interpreter unavailable"):
+                    extract(self.root, self.path.name)
+                launch.assert_not_called()
+
+    def test_wrong_interpreter_alias_stops_before_launch(self):
+        synthetic_pdf(self.path)
+        with patch("research_review.pdf_extract.Path.samefile", return_value=False):
+            with patch("research_review.pdf_extract.subprocess.run") as launch:
+                with self.assertRaisesRegex(InputError, "Trusted Python interpreter alias unavailable"):
+                    extract(self.root, self.path.name)
+                launch.assert_not_called()
 
     def test_malformed_pdf_and_manual_review(self):
         self.path.write_bytes(b"not a PDF")

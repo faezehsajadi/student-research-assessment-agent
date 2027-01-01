@@ -157,7 +157,7 @@ Maintainer: Faezeh Sadat Sajadi. Licensed under the [MIT License](LICENSE).
 
 ## PDF resource boundaries
 
-PDF parsing is performed in a separate Linux worker process, not in the review process. Only a bounded, private temporary snapshot is provided; the original document remains unchanged. The worker uses the pinned pypdf version and applies hard OS ceilings before importing it:
+PDF parsing is performed in a separate Linux worker process, not in the review process. Only a bounded, private temporary snapshot is provided; the original document remains unchanged. The trusted installed worker is staged as a read-only script under a fixed filename, launched by an absolute interpreter path with fixed arguments and no shell. No submission path or supplied script is used as a command. The worker uses the pinned pypdf version and applies hard OS ceilings before importing it:
 
 | Limit | Budget |
 |---|---:|
