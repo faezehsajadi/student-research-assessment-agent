@@ -6,7 +6,7 @@ This project welcomes small, independently testable contributions by researchers
 3. Add or update a synthetic fixture and regression test. Do not use real student work, private university materials, or confidential data.
 4. Run `python -m unittest discover -s tests -v` and, for dashboard changes, `node tests/dashboard_logic.js`.
 5. Open a pull request describing the behavior change, acceptance criteria, tests, limitations and privacy implications.
-6. Maintainer reviews and merges only after verification.
+6. The maintainer applies the [five-stage evidence-based PR acceptance policy](docs/pr-review-policy.md) before approving and merging. Contributor checks support, but do not replace, independent review.
 
 The project prefers transparent, deterministic checks with evidence locations. AI suggestions must be explicitly optional and remain subject to human review. Never execute submitted code by default. No grader or LMS integration may bypass instructor approval.
 

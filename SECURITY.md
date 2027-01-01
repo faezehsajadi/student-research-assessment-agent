@@ -7,3 +7,6 @@
 - Reports are private files. Opening the generated static HTML operates locally; export requires a manual decision. Do not share a private report or use this prototype as high-stakes autonomous grading software.
 - The application does not include code execution, sandboxing infrastructure, account authentication, an LMS service, or production deployment security.
 - Report suspected vulnerabilities with synthetic examples; do not publish private student data or credentials.
+
+## Untrusted contributions
+All code contributions are subject to the [five-stage PR acceptance policy](docs/pr-review-policy.md). Review proposed code and its build/CI configuration before execution; use isolated test environments with synthetic inputs and least privilege. Green CI or AI-assistance disclosure alone does not establish safety. These procedural safeguards do not constitute a complete malware detection system or an automatically enforced branch ruleset.
