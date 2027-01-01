@@ -69,6 +69,10 @@ class PdfPolicyTests(unittest.TestCase):
         with patch.object(policy, "apply_limits"), patch.object(policy, "version", return_value="6.21.4"):
             self.assertEqual(policy.main(), policy.DEPENDENCY_ERROR)
 
+    def test_wrong_compatibility_dependency_rejected_on_python_310(self):
+        with patch.object(policy, "apply_limits"), patch.object(policy.sys, "version_info", (3, 10)), patch.object(policy, "version", side_effect=["7.4.2", "4.0"]):
+            self.assertEqual(policy.main(), policy.DEPENDENCY_ERROR)
+
     def test_resource_limit_setup_failure_stops_parser(self):
         with patch.object(policy, "apply_limits", side_effect=OSError), patch.object(policy, "version") as metadata:
             self.assertEqual(policy.main(), policy.ISOLATION_ERROR)

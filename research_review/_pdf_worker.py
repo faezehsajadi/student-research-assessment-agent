@@ -6,6 +6,7 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 
 PDF_VERSION = "7.4.2"
+TYPING_EXTENSIONS_VERSION = "4.16.0"
 MAX_PDF_BYTES = 20 * 1024 * 1024
 MAX_PDF_TEXT_BYTES = 2 * 1024 * 1024
 MAX_PDF_PAGES = 100
@@ -47,6 +48,8 @@ def main() -> int:
 
     try:
         if version("pypdf") != PDF_VERSION:
+            return DEPENDENCY_ERROR
+        if sys.version_info < (3, 11) and version("typing-extensions") != TYPING_EXTENSIONS_VERSION:
             return DEPENDENCY_ERROR
         from pypdf import PdfReader, __version__
         if __version__ != PDF_VERSION:

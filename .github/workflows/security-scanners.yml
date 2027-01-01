@@ -65,16 +65,16 @@ jobs:
           project = metadata["project"]
           build = metadata["build-system"]
           if (project.get("dependencies") != []
-              or project.get("optional-dependencies") != {"pdf": ["pypdf==7.4.2"]}
+              or project.get("optional-dependencies") != {"pdf": ["pypdf==7.4.2", "typing-extensions==4.16.0; python_version < '3.11'"]}
               or project.get("dynamic", [])
               or build.get("requires") != ["setuptools>=68"]):
               raise SystemExit("Dependency declarations changed: review and update the audited dependency resolution.")
           PY
-      - name: Resolve current build and optional PDF dependencies without installing them
+      - name: Resolve build and all pinned optional PDF packages without installing them
         working-directory: ${{ runner.temp }}
         run: |
           mkdir -p "$RUNNER_TEMP/osv-audit"
-          python -I -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/osv-audit/resolution.json" "setuptools>=68" "pypdf==7.4.2"
+          python -I -m pip --isolated install --dry-run --ignore-installed --only-binary=:all: --index-url https://pypi.org/simple --report "$RUNNER_TEMP/osv-audit/resolution.json" "setuptools>=68" "pypdf==7.4.2" "typing-extensions==4.16.0"
           python -I - <<'PY'
           import json
           import os
@@ -93,7 +93,7 @@ jobs:
           if not pins:
               raise SystemExit("No dependencies resolved; cannot claim a clean scan.")
           (audit / "requirements.txt").write_text("\n".join(sorted(pins)) + "\n", encoding="utf-8")
-          print(f"Resolved {len(pins)} packages for the Linux/Python 3.12 audit.")
+          print(f"Resolved {len(pins)} packages for the Linux audit including the Python 3.10 compatibility package.")
           PY
       - name: Scan resolved dependencies and repository lockfiles
         run: |

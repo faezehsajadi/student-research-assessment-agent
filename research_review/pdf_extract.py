@@ -91,7 +91,7 @@ def extract_pdf(source: Path) -> list[tuple[int, str]]:
 
         if completed.returncode != 0:
             reasons = {
-                policy.DEPENDENCY_ERROR: "Audited pypdf version 7.4.2 is not installed",
+                policy.DEPENDENCY_ERROR: "Audited PDF dependencies are not installed or incompatible",
                 policy.LIMIT_ERROR: "Encrypted PDF or processing budget exceeded",
                 policy.ISOLATION_ERROR: "PDF resource limits unavailable",
                 policy.PARSE_ERROR: "PDF could not be parsed",

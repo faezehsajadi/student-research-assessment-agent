@@ -60,7 +60,7 @@ python -m research_review --submission examples/complete --rubric rubrics/generi
 python -m research_review --submission examples/inconsistent --rubric rubrics/generic_research_project.json --output reports/inconsistent
 ```
 
-Open `reports/inconsistent/review.html` locally in your browser. No server or network access is required. Use `python3` instead of `python` if needed on Linux. Optional package install: `python -m pip install -e .`. Optional PDF extraction requires Linux and the audited pypdf 7.4.2 release. Install the hash-verified wheel with `python -m pip install --only-binary=:all: --require-hashes -r security/pdf-requirements.txt`. The core works without PDF support. On other platforms, or when resource limits cannot be applied, PDF criteria go to manual review. See [PDF resource boundaries](#pdf-resource-boundaries).
+Open `reports/inconsistent/review.html` locally in your browser. No server or network access is required. Use `python3` instead of `python` if needed on Linux. Optional package install: `python -m pip install -e .`. Optional PDF extraction requires Linux and the audited pypdf 7.4.2 release (with pinned typing-extensions 4.16.0 for Python 3.10 only). Install the hash-verified wheel with `python -m pip install --only-binary=:all: --require-hashes -r security/pdf-requirements.txt`. The core works without PDF support. On other platforms, or when resource limits cannot be applied, PDF criteria go to manual review. See [PDF resource boundaries](#pdf-resource-boundaries).
 
 ## Worked example (synthetic, not student records)
 
