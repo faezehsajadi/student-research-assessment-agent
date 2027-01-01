@@ -1,0 +1,2 @@
+# Override the built-in exclusions so tests, examples and workflow files are scanned.
+# Git metadata is excluded by the scanner; generated and test code remain in scope.
