@@ -52,6 +52,7 @@ _COMMENT = re.compile(r"@comment\s*(?=[{(])", re.IGNORECASE)
 _ENTRY = re.compile(r"@([a-zA-Z]+)\s*([({])\s*[^,\s{}()]+\s*,")
 _FIELD = re.compile(r"([a-zA-Z][\w.-]*)\s*=\s*")
 _CLOSING = {"{": "}", "(": ")", '"': '"'}
+_VALUE_CONTENT = re.compile(r"[^\s{}]")
 _NUMBER = re.compile(r"\d+")
 
 
@@ -63,7 +64,7 @@ def _value(text, start):
     if start == len(text) or text[start] not in '{"':
         raise ValueError("Expected a literal field value")
     end = _delimited_end(text, start)
-    return end, bool(text[start + 1:end - 1].strip(" \t\r\n{}"))
+    return end, _VALUE_CONTENT.search(text, start + 1, end - 1) is not None
 
 
 def _delimited_end(text, start):

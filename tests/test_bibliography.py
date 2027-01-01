@@ -57,6 +57,15 @@ class BibliographyTests(unittest.TestCase):
         self.assertIn("missing author, year", finding["detail"])
         self.assertNotIn("Private placeholder", finding["detail"])
 
+    def test_bibtex_whitespace_inside_groups_does_not_fill_required_fields(self):
+        finding = self.check("sample.bib", """
+@book{one, title={{\u00a0} \u3000}, author="\u202f", year={\t}}
+@book{two, title={\u3000{A title}}, author="A.\u00a0Author", year=2026}
+""")
+        self.assertEqual(finding["status"], "missing")
+        self.assertIn("Record 1: missing title, author, year.", finding["detail"])
+        self.assertNotIn("Record 2:", finding["detail"])
+
     def test_ris_repeatable_authors_and_aliases(self):
         text = ("TY  - JOUR\nAU  - Example, A.\nAU  - Example, B.\n"
                 "TI  - First\nPY  - 2026\nKW  - a\nKW  - b\nER  -\n\n"
