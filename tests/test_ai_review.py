@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from research_review.agent import review
+from research_review.reporting import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 SUBMISSION = ROOT / "examples/complete"
@@ -61,6 +62,37 @@ class OfflineAdviceTests(unittest.TestCase):
             dict(valid, observation="\ud800"), valid, dict(valid, next_step="\udfff"),
         ])
         self.assertIn(valid["observation"], self.advice()["detail"])
+
+    def test_check_utf8_only_within_the_report_limits(self):
+        observation = "a" * 1499 + "\U0001f50e"
+        next_step = "b" * 999 + "é"
+        valid = {"excerpt_id": "1", "quote": "# Synthetic experiment",
+                 "observation": observation, "next_step": next_step}
+        self.response.read.return_value = reply([
+            dict(valid, observation=observation[:-1] + "\ud800"),
+            dict(valid, next_step=next_step[:-1] + "\udfff"),
+            dict(valid, observation=observation + "\ud800", next_step=next_step + "\udfff"),
+        ])
+        finding = self.advice()
+        self.assertEqual(finding["detail"], "Unverified model suggestion: " + observation
+                         + " | Exact source quote: " + valid["quote"])
+        self.assertEqual(finding["next_step"], next_step)
+
+    def test_markdown_displays_advice_as_text(self):
+        observation = r"![chart](chart.png) | <em>axis</em> & \[units]"
+        step = "[Read](notes.md)\r**check**\n`units`"
+        step += " www.example.invalid https://example.invalid user@example.invalid"
+        self.response.read.return_value = reply([
+            {"excerpt_id": "1", "quote": "# Synthetic experiment",
+             "observation": observation, "next_step": step}
+        ])
+        finding = self.advice()
+        report = markdown({**self.baseline, "findings": [finding]})
+        self.assertIn(r"!\[chart\](chart.png) \| &lt;em&gt;axis&lt;/em&gt; &amp; \\\[units\]", report)
+        self.assertIn(r"\[Read\](notes.md) \*\*check\*\* \`units\`", report)
+        self.assertIn(r"www\.example.invalid https\://example.invalid user\@example.invalid", report)
+        self.assertIn(observation, finding["detail"])
+        self.assertEqual(step, finding["next_step"])
 
     def test_only_unsupported_quotes(self):
         self.response.read.return_value = reply([

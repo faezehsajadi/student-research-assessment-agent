@@ -2,17 +2,25 @@
 from html import escape
 from pathlib import Path
 import json
+import re
 
 LABELS={"confirmed":"Confirmed","inconsistent":"Inconsistent","missing":"Missing","human_review":"Human review"}
 def markdown(report):
     def cell(s): return str(s).replace("|","\\|").replace("\n"," ")
+    def advice(text):
+        # Keep model suggestions and their source quotes literal in the Markdown table.
+        text=escape(text.replace("\r"," "),quote=False)
+        return re.sub(r"([\\`*_\[\]~@]|:(?=//)|(?<=www)\.)",r"\\\1",text,flags=re.I)
     lines=["# Student Research Assessment Agent — draft review","",f"Rubric: {report['rubric']} ({report['rubric_version']})",
            "", "**Not a final grade.** Confirmed means the configured check passed on supplied evidence only.","",
            "| Criterion | Status | Detail | Evidence | Suggested / max | Next step |",
            "|---|---|---|---|---|---|"]
     for f in report["findings"]:
         sug="Manual" if f["suggested_points"] is None else str(f["suggested_points"])
-        cols=[f["criterion"],LABELS[f["status"]],f["detail"],"; ".join(f["evidence"]) or "None",f"{sug} / {f['max_points']}",f["next_step"]]
+        detail,step=f["detail"],f["next_step"]
+        if f["id"].startswith("ai-"):
+            detail,step=advice(detail),advice(step)
+        cols=[f["criterion"],LABELS[f["status"]],detail,"; ".join(f["evidence"]) or "None",f"{sug} / {f['max_points']}",step]
         lines.append("| "+" | ".join(map(cell,cols))+" |")
     lines.extend(["","## Decision boundary","",f"Mechanical suggestions: {report['suggested_points_subtotal']} / {report['suggested_max']} available automated points.","No final grade is calculated. The instructor must review every criterion. No student code was executed."])
     return "\n".join(lines)+"\n"

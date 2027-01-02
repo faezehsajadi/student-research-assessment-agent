@@ -48,7 +48,9 @@ def advisory_review(root, rubric, model, chat=local_chat):
         if not span or not isinstance(quote,str) or not quote.strip() or quote not in span["text"]: continue
         observation=item.get("observation"); next_step=item.get("next_step")
         if not isinstance(observation,str) or not isinstance(next_step,str): continue
-        # JSON can contain unpaired surrogates that break UTF-8 report export.
+        # Only unpaired surrogates in the retained text can break UTF-8 export.
+        observation=observation[:1500]
+        next_step=next_step[:1000]
         try:
             observation.encode("utf-8")
             next_step.encode("utf-8")
@@ -56,6 +58,6 @@ def advisory_review(root, rubric, model, chat=local_chat):
             fallback="No model finding to display. Some advice could not be encoded as UTF-8."
             continue
         out.append(Finding("ai-"+str(len(out)+1),"Optional AI advice","human_review",[span["location"]],
-                           "Unverified model suggestion: "+observation[:1500]+" | Exact source quote: "+quote[:500],
-                           next_step[:1000],0,None))
+                           "Unverified model suggestion: "+observation+" | Exact source quote: "+quote[:500],
+                           next_step,0,None))
     return out or [Finding("ai-0","Optional AI advice","human_review",[],fallback,"Review manually.",0,None)]
